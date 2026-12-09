@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear receta | Enciclopedia Culinaria</title>
+    <meta name="description" content="Publica tu receta en la Enciclopedia Culinaria.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<nav class="menu" id="navbar" aria-label="Navegación principal">
+    <div class="nav-container">
+        <a class="nav-logo" href="index.html"><svg class="logo-marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h24a12 12 0 0 1-24 0z" fill="currentColor"/><path d="M11 12c-2-2 2-3 0-6M17 12c-2-2 2-3 0-6M23 12c-2-2 2-3 0-6" stroke="#F0A31A" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Enciclopedia Culinaria</span></a>
+        <button class="menu-toggle" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+        <div class="nav-menu" id="nav-menu">
+            <a class="nav-link" href="index.html">Inicio</a>
+            <a class="nav-link" href="index.html#recetas">Recetas</a>
+            <a class="nav-link" href="index.html#categorias">Categorías</a>
+            <a class="nav-link" href="index.html#regiones">Regiones</a>
+            <a class="nav-link" href="crear-receta.html" aria-current="page">Crear receta</a>
+            <a class="nav-link" href="quienes-somos.html">¿Quiénes somos?</a>
+        </div>
+    </div>
+</nav>
+<header class="cabecera-pagina">
+    <div class="contenedor">
+        <h1>Crear receta</h1>
+        <p>Comparte tus conocimientos culinarios</p>
+    </div>
+</header>
+
+<main id="contenido" class="contenedor">
+    <div class="crear-grid">
+        <section class="formulario">
+            <h2>Publicar una nueva receta</h2>
+            <p>Completa los siguientes datos para compartir tu preparación.</p>
+
+            <form id="formularioReceta">
+                <label for="autor">Nombre del autor</label>
+                <input type="text" id="autor" required placeholder="Escribe tu nombre">
+
+                <label for="nombre">Nombre de la receta</label>
+                <input type="text" id="nombre" required placeholder="Ejemplo: Ceviche">
+
+                <div class="fila-2">
+                    <div>
+                        <label for="categoria">Tipo</label>
+                        <select id="categoria" required>
+                            <option value="">Selecciona un tipo</option>
+                            <option value="Platillos">Platillo</option>
+                            <option value="Postres">Postre</option>
+                            <option value="Bebidas">Bebida</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="region">Región</label>
+                        <select id="region" required>
+                            <option value="">Selecciona una región</option>
+                            <option value="Costa">Costa</option>
+                            <option value="Sierra">Sierra</option>
+                            <option value="Selva">Selva</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="ingredientes">Ingredientes</label>
+                <textarea id="ingredientes" required placeholder="Escribe un ingrediente por línea"></textarea>
+
+                <label for="pasos">Preparación</label>
+                <textarea id="pasos" required placeholder="Explica paso a paso cómo preparar la receta, un paso por línea"></textarea>
+
+                <div class="fila-2">
+                    <div>
+                        <label for="tiempo">Tiempo de preparación</label>
+                        <input type="text" id="tiempo" placeholder="Ejemplo: 30 minutos">
+                    </div>
+                    <div>
+                        <label for="porciones">Número de porciones</label>
+                        <input type="number" id="porciones" min="1" placeholder="Ejemplo: 4">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-rocoto">Publicar receta</button>
+            </form>
+
+            <p id="mensaje" role="status"></p>
+        </section>
+
+        <aside class="consejos">
+            <h2>Antes de publicar</h2>
+            <ul>
+                <li>Usa un nombre claro, el que reconocería cualquier persona.</li>
+                <li>Escribe cada ingrediente con su cantidad, uno por línea.</li>
+                <li>Describe los pasos en orden, uno por línea.</li>
+                <li>Indica el tiempo total y para cuántas personas rinde.</li>
+            </ul>
+            <p class="nota">Tu receta se guarda en este navegador y aparece en el buscador de la página de inicio.</p>
+        </aside>
+    </div>
+</main>
+
+<footer class="pie">
+    <div class="pie-contenedor">
+        <div class="pie-marca">
+            <a class="nav-logo" href="index.html"><svg class="logo-marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h24a12 12 0 0 1-24 0z" fill="currentColor"/><path d="M11 12c-2-2 2-3 0-6M17 12c-2-2 2-3 0-6M23 12c-2-2 2-3 0-6" stroke="#F0A31A" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Enciclopedia Culinaria</span></a>
+            <p>Un espacio para recopilar, aprender y compartir recetas del Perú, desde la costa hasta la selva.</p>
+            <ul class="redes" aria-label="Redes sociales">
+                <li><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+                <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+                <li><a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
+            </ul>
+        </div>
+        <nav class="pie-col" aria-label="Explora el sitio">
+            <h2>Explora</h2>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#recetas">Buscar recetas</a></li>
+                <li><a href="index.html#regiones">Regiones del Perú</a></li>
+                <li><a href="crear-receta.html">Crear receta</a></li>
+                <li><a href="quienes-somos.html">¿Quiénes somos?</a></li>
+            </ul>
+        </nav>
+        <nav class="pie-col" aria-label="Recetas por tipo y región">
+            <h2>Recetas por tipo</h2>
+            <ul>
+                <li><a href="index.html?categoria=Platillos#recetas">Platillos</a></li>
+                <li><a href="index.html?categoria=Postres#recetas">Postres</a></li>
+                <li><a href="index.html?categoria=Bebidas#recetas">Bebidas</a></li>
+            </ul>
+            <h2>Por región</h2>
+            <ul>
+                <li><a href="index.html?region=Costa#recetas">Costa</a></li>
+                <li><a href="index.html?region=Sierra#recetas">Sierra</a></li>
+                <li><a href="index.html?region=Selva#recetas">Selva</a></li>
+            </ul>
+        </nav>
+        <div class="pie-col">
+            <h2>Contacto</h2>
+            <address>
+                <a href="mailto:hola@enciclopediaculinaria.pe">hola@enciclopediaculinaria.pe</a><br>
+                <a href="tel:+51900000000">+51 900 000 000</a><br>
+                Lima, Perú<br>
+                Atención de lunes a viernes, de 9:00 a 18:00
+            </address>
+            <h2>Recibe una receta cada semana</h2>
+            <form class="suscripcion" novalidate>
+                <label class="sr-only" for="correo-suscripcion">Correo electrónico</label>
+                <input type="email" id="correo-suscripcion" name="correo" placeholder="tu@correo.com" autocomplete="email">
+                <button type="submit" class="btn btn-aji">Suscribirme</button>
+                <p class="suscripcion-msg" role="status"></p>
+            </form>
+        </div>
+    </div>
+    <div class="pie-base">
+        <p>© 2026 Enciclopedia Culinaria. Todos los derechos reservados.</p>
+        <p><span id="pie-total">13</span> recetas en el catálogo y <span id="pie-comunidad">0</span> compartidas por la comunidad.</p>
+    </div>
+</footer>
+
+<button id="btn-top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7M12 7v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Subir</span></button>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/recetas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

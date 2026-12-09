@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopedia Culinaria | Recetas del Perú</title>
+    <meta name="description" content="Busca recetas peruanas por nombre o ingrediente, explora las regiones del Perú y comparte tus propias preparaciones.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<nav class="menu" id="navbar" aria-label="Navegación principal">
+    <div class="nav-container">
+        <a class="nav-logo" href="index.html"><svg class="logo-marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h24a12 12 0 0 1-24 0z" fill="currentColor"/><path d="M11 12c-2-2 2-3 0-6M17 12c-2-2 2-3 0-6M23 12c-2-2 2-3 0-6" stroke="#F0A31A" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Enciclopedia Culinaria</span></a>
+        <button class="menu-toggle" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+        <div class="nav-menu" id="nav-menu">
+            <a class="nav-link" href="index.html" aria-current="page">Inicio</a>
+            <a class="nav-link" href="#recetas">Recetas</a>
+            <a class="nav-link" href="#categorias">Categorías</a>
+            <a class="nav-link" href="#regiones">Regiones</a>
+            <a class="nav-link" href="crear-receta.html">Crear receta</a>
+            <a class="nav-link" href="quienes-somos.html">¿Quiénes somos?</a>
+        </div>
+    </div>
+</nav>
+
+<main id="contenido">
+
+<section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Banner de gastronomía">
+    <h1 class="sr-only">Enciclopedia Culinaria: recetas del Perú</h1>
+    <div class="hero-slides">
+        <article class="slide is-active" aria-label="1 de 3">
+            <img class="slide-img" src="images/slide-1.svg" alt="Ceviche con camote y choclo servido en un plato blanco">
+            <div class="slide-texto">
+                <h2>Descubre los sabores del Perú</h2>
+                <p>Conoce recetas, ingredientes y tradiciones de nuestra gastronomía.</p>
+                <a href="#recetas" class="btn btn-aji">Explorar recetas</a>
+            </div>
+        </article>
+        <article class="slide" aria-label="2 de 3">
+            <img class="slide-img" src="images/slide-2.svg" alt="Lomo saltado con papas fritas y arroz">
+            <div class="slide-texto">
+                <h2>Tradición en cada preparación</h2>
+                <p>Aprende sobre platos que forman parte de nuestra identidad culinaria.</p>
+                <a href="#categorias" class="btn btn-aji">Ver categorías</a>
+            </div>
+        </article>
+        <article class="slide" aria-label="3 de 3">
+            <img class="slide-img" src="images/slide-3.svg" alt="Limones, ajíes, papas, choclo y cebollas sobre una mesa">
+            <div class="slide-texto">
+                <h2>Tu receta también cuenta</h2>
+                <p>Publica tus preparaciones y comparte tus conocimientos con todos.</p>
+                <a href="crear-receta.html" class="btn btn-aji">Crear una receta</a>
+            </div>
+        </article>
+    </div>
+    <button class="slider-arrow prev" id="btn-prev" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="slider-arrow next" id="btn-next" aria-label="Diapositiva siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="slider-dots" aria-label="Seleccionar diapositiva">
+        <button class="dot active" data-index="0" aria-label="Diapositiva 1"></button>
+        <button class="dot" data-index="1" aria-label="Diapositiva 2"></button>
+        <button class="dot" data-index="2" aria-label="Diapositiva 3"></button>
+    </div>
+</section>
+
+<section class="buscador-seccion" id="recetas">
+    <div class="contenedor">
+        <h2>Buscar recetas</h2>
+        <p class="intro">Escribe el nombre de un plato o de un ingrediente. Los resultados cambian mientras escribes.</p>
+        <form class="buscador" id="form-buscar" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <label class="sr-only" for="buscador">Buscar recetas</label>
+            <input type="search" id="buscador" placeholder="Prueba con ceviche, papa o ají amarillo" autocomplete="off">
+            <button type="button" class="buscador-borrar" id="btn-borrar" aria-label="Borrar búsqueda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+            <button type="submit" class="btn btn-rocoto">Buscar</button>
+        </form>
+        <div class="filtros">
+            <div class="filtro-grupo" role="group" aria-label="Filtrar por tipo">
+                <span class="filtro-titulo">Tipo</span>
+                <button type="button" class="chip is-on" data-filtro="categoria" data-valor="">Todas</button>
+                <button type="button" class="chip" data-filtro="categoria" data-valor="Platillos">Platillos</button>
+                <button type="button" class="chip" data-filtro="categoria" data-valor="Postres">Postres</button>
+                <button type="button" class="chip" data-filtro="categoria" data-valor="Bebidas">Bebidas</button>
+            </div>
+            <div class="filtro-grupo" role="group" aria-label="Filtrar por región">
+                <span class="filtro-titulo">Región</span>
+                <button type="button" class="chip is-on" data-filtro="region" data-valor="">Todas</button>
+                <button type="button" class="chip" data-filtro="region" data-valor="Costa">Costa</button>
+                <button type="button" class="chip" data-filtro="region" data-valor="Sierra">Sierra</button>
+                <button type="button" class="chip" data-filtro="region" data-valor="Selva">Selva</button>
+            </div>
+        </div>
+        <p class="resultado-info" id="resultado-info" aria-live="polite"></p>
+        <div class="recetas-grid" id="listaRecetas"></div>
+    </div>
+</section>
+
+<section class="destacada" id="destacada">
+    <div class="contenedor destacada-grid">
+        <div class="destacada-img"><img src="images/recetas/lomo-saltado.svg" alt="Plato de lomo saltado con papas fritas y arroz blanco"></div>
+        <div class="destacada-texto">
+            <h2>Receta destacada</h2>
+            <h3>Lomo saltado</h3>
+            <p>Un delicioso plato tradicional de la gastronomía peruana. Carne salteada a fuego muy fuerte, con la crocancia de la cebolla y el jugo del tomate.</p>
+            <p><strong>Ingredientes:</strong> carne de res, cebolla, tomate, papas fritas y arroz.</p>
+            <button type="button" class="btn btn-aji" data-abrir="lomo-saltado">Ver receta completa</button>
+        </div>
+    </div>
+</section>
+
+<section class="categorias-seccion" id="categorias">
+    <div class="contenedor">
+        <h2>Categorías</h2>
+        <p class="intro">Elige un tipo de preparación y mira solo esas recetas.</p>
+        <div class="categorias">
+            <a class="cat-tile" href="#recetas" data-categoria="Platillos">
+                <img src="images/recetas/ceviche.svg" alt="" loading="lazy">
+                <span class="cat-texto"><strong>Platillos</strong><span>Comidas tradicionales y modernas.</span><em class="cat-total" data-total="Platillos"></em></span>
+            </a>
+            <a class="cat-tile" href="#recetas" data-categoria="Postres">
+                <img src="images/recetas/suspiro-a-la-limena.svg" alt="" loading="lazy">
+                <span class="cat-texto"><strong>Postres</strong><span>Preparaciones dulces para disfrutar.</span><em class="cat-total" data-total="Postres"></em></span>
+            </a>
+            <a class="cat-tile" href="#recetas" data-categoria="Bebidas">
+                <img src="images/recetas/chicha-morada.svg" alt="" loading="lazy">
+                <span class="cat-texto"><strong>Bebidas</strong><span>Bebidas de diferentes regiones.</span><em class="cat-total" data-total="Bebidas"></em></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="regiones-seccion" id="regiones">
+    <div class="contenedor">
+        <h2>El Perú en tres regiones</h2>
+        <p class="intro">Pasa el cursor o toca una zona del paisaje para conocer su cocina y ver sus platos.</p>
+        <div class="mapa-tabs" id="mapa-tabs">
+            <button type="button" class="chip" data-region="Costa">Costa</button>
+            <button type="button" class="chip" data-region="Sierra">Sierra</button>
+            <button type="button" class="chip" data-region="Selva">Selva</button>
+        </div>
+        <div class="mapa-marco"><svg class="mapa-svg" id="mapa-svg" viewBox="0 0 1200 460" role="group" aria-label="Corte del Perú de oeste a este: costa, sierra y selva">
+    <defs>
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B1233"/><stop offset=".55" stop-color="#8A3A55"/><stop offset="1" stop-color="#F0A31A"/></linearGradient>
+        <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A8A93"/><stop offset="1" stop-color="#16565E"/></linearGradient>
+    </defs>
+    <rect width="1200" height="460" fill="url(#cielo)"/>
+    <circle cx="600" cy="175" r="66" fill="#F7C948" opacity=".92"/>
+
+    <g class="zona" data-region="Costa" role="button" tabindex="0" aria-label="Costa, frente al Pacífico. Ver recetas y datos">
+        <rect class="zona-hit" x="0" y="0" width="420" height="460" fill="transparent"/>
+        <path d="M0 300H236V460H0Z" fill="url(#mar)"/>
+        <path d="M10 330 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 " stroke="#8FD0D3" stroke-width="3" fill="none" opacity=".6"/><path d="M30 372 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 " stroke="#8FD0D3" stroke-width="3" fill="none" opacity=".6"/><path d="M0 414 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 q20 -12 40 0 t40 0 " stroke="#8FD0D3" stroke-width="3" fill="none" opacity=".6"/>
+        <path d="M236 300Q300 282 344 308Q384 330 420 296V460H236Z" fill="#D9A55B"/>
+        <path d="M250 360q50 -26 100 0M290 410q50 -22 110 -4" stroke="#B88338" stroke-width="3" fill="none"/>
+        <path d="M60 296h74l-13 20h-48z" fill="#F4EFE4"/><path d="M98 296v-48l32 42z" fill="#F0A31A"/><path d="M98 296v-52" stroke="#5A3A22" stroke-width="3"/>
+        <path d="M150 396q24 -18 48 0q-24 18 -48 0zM198 396l18 -14v28z" fill="#F4EFE4" opacity=".9"/>
+        <g class="pildora" transform="translate(30 112)"><rect width="100" height="36" rx="18"/><text x="50" y="24" text-anchor="middle">Pescado</text></g><g class="pildora" transform="translate(156 200)"><rect width="80" height="36" rx="18"/><text x="40" y="24" text-anchor="middle">Limón</text></g><g class="pildora" transform="translate(262 252)"><rect width="110" height="36" rx="18"/><text x="55" y="24" text-anchor="middle">Ají limo</text></g>
+        <rect class="zona-marco" x="4" y="4" width="412" height="452" rx="10" fill="none"/>
+        <text class="zona-titulo" x="30" y="66">Costa</text>
+    </g>
+
+    <g class="zona" data-region="Sierra" role="button" tabindex="0" aria-label="Sierra, cordillera de los Andes. Ver recetas y datos">
+        <rect class="zona-hit" x="420" y="0" width="400" height="460" fill="transparent"/>
+        <path d="M420 300L500 176L560 232L640 112L720 224L780 164L820 244V460H420Z" fill="#4A2A5C"/>
+        <path d="M640 112L612 152L630 144L642 164L656 142L672 154Z" fill="#FFFFFF"/><path d="M500 176L482 204L498 198L510 208L520 196Z" fill="#FFFFFF" opacity=".9"/>
+        <path d="M420 366L520 244L600 334L690 224L820 344V460H420Z" fill="#351B47"/>
+        <path d="M470 412q60 -24 120 0M492 390q50 -20 100 0M520 368q40 -16 80 0M650 420q60 -22 120 0M680 398q46 -18 92 0" stroke="#7FA24F" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g class="pildora" transform="translate(470 112)"><rect width="70" height="36" rx="18"/><text x="35" y="24" text-anchor="middle">Papa</text></g><g class="pildora" transform="translate(560 184)"><rect width="90" height="36" rx="18"/><text x="45" y="24" text-anchor="middle">Rocoto</text></g><g class="pildora" transform="translate(612 264)"><rect width="140" height="36" rx="18"/><text x="70" y="24" text-anchor="middle">Maíz morado</text></g>
+        <rect class="zona-marco" x="424" y="4" width="392" height="452" rx="10" fill="none"/>
+        <text class="zona-titulo" x="450" y="66">Sierra</text>
+    </g>
+
+    <g class="zona" data-region="Selva" role="button" tabindex="0" aria-label="Selva, bosque amazónico. Ver recetas y datos">
+        <rect class="zona-hit" x="820" y="0" width="380" height="460" fill="transparent"/>
+        <path d="M820 300Q900 252 980 290Q1070 240 1200 282V460H820Z" fill="#2F5E34"/>
+        <path d="M820 366Q930 326 1020 354Q1110 322 1200 354V460H820Z" fill="#3F7A3F"/>
+        <path d="M850 460Q930 402 1000 414T1130 384T1200 404" stroke="#2E8C9C" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <g transform="translate(880 300) scale(0.9)"><rect x="-4" y="0" width="8" height="40" fill="#5A3A22"/><circle cx="0" cy="-8" r="26" fill="#2F6B31"/><circle cx="-18" cy="6" r="20" fill="#3E8440"/><circle cx="18" cy="6" r="20" fill="#3E8440"/></g><g transform="translate(955 270) scale(0.8)"><rect x="-4" y="0" width="8" height="40" fill="#5A3A22"/><circle cx="0" cy="-8" r="26" fill="#295A2C"/><circle cx="-18" cy="6" r="20" fill="#366F38"/><circle cx="18" cy="6" r="20" fill="#366F38"/></g><g transform="translate(1060 280) scale(1.0)"><rect x="-4" y="0" width="8" height="40" fill="#5A3A22"/><circle cx="0" cy="-8" r="26" fill="#2F6B31"/><circle cx="-18" cy="6" r="20" fill="#3E8440"/><circle cx="18" cy="6" r="20" fill="#3E8440"/></g><g transform="translate(1150 292) scale(0.85)"><rect x="-4" y="0" width="8" height="40" fill="#5A3A22"/><circle cx="0" cy="-8" r="26" fill="#295A2C"/><circle cx="-18" cy="6" r="20" fill="#366F38"/><circle cx="18" cy="6" r="20" fill="#366F38"/></g>
+        <g transform="translate(1010 316) scale(0.8)"><path d="M0 70 q6 -40 0 -70" stroke="#6B4A2B" stroke-width="8" fill="none"/><path d="M0 0 q-34 -28 -68 6" stroke="#2F6B31" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 0 q-18 -28 -36 6" stroke="#2F6B31" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 0 q18 -28 36 6" stroke="#2F6B31" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 0 q34 -28 68 6" stroke="#2F6B31" stroke-width="7" fill="none" stroke-linecap="round"/></g><g transform="translate(1110 340) scale(0.7)"><path d="M0 70 q6 -40 0 -70" stroke="#6B4A2B" stroke-width="8" fill="none"/><path d="M0 0 q-34 -28 -68 6" stroke="#2F6B31" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 0 q-18 -28 -36 6" stroke="#2F6B31" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 0 q18 -28 36 6" stroke="#2F6B31" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 0 q34 -28 68 6" stroke="#2F6B31" stroke-width="7" fill="none" stroke-linecap="round"/></g><g transform="translate(900 372) scale(0.7)"><rect x="-4" y="0" width="8" height="40" fill="#5A3A22"/><circle cx="0" cy="-8" r="26" fill="#2F6B31"/><circle cx="-18" cy="6" r="20" fill="#3E8440"/><circle cx="18" cy="6" r="20" fill="#3E8440"/></g>
+        <g class="pildora" transform="translate(860 112)"><rect width="100" height="36" rx="18"/><text x="50" y="24" text-anchor="middle">Plátano</text></g><g class="pildora" transform="translate(930 184)"><rect width="70" height="36" rx="18"/><text x="35" y="24" text-anchor="middle">Yuca</text></g><g class="pildora" transform="translate(1010 236)"><rect width="80" height="36" rx="18"/><text x="40" y="24" text-anchor="middle">Bijao</text></g>
+        <rect class="zona-marco" x="824" y="4" width="372" height="452" rx="10" fill="none"/>
+        <text class="zona-titulo" x="850" y="66">Selva</text>
+    </g>
+</svg></div>
+        <div class="mapa-panel" id="mapa-panel" aria-live="polite">
+            <div class="mapa-info">
+                <h3 id="mp-titulo"></h3>
+                <p class="mapa-lema" id="mp-lema"></p>
+                <p id="mp-texto"></p>
+                <ul class="ing-tags" id="mp-ing"></ul>
+            </div>
+            <div class="mapa-platos">
+                <h4>Platos de esta región</h4>
+                <ul id="mp-platos"></ul>
+                <a href="#recetas" class="btn btn-rocoto" id="mp-ver">Ver recetas</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bienvenida">
+    <div class="contenedor">
+        <h2>¡Bienvenido a nuestra enciclopedia!</h2>
+        <p>Descubre recetas deliciosas de diferentes regiones y comparte tus propias preparaciones.</p>
+        <a href="crear-receta.html" class="btn btn-aji">Compartir mi receta</a>
+    </div>
+</section>
+
+</main>
+
+<div class="modal" id="modal-receta" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-fondo" data-cerrar></div>
+    <div class="modal-caja">
+        <button type="button" class="modal-cerrar" aria-label="Cerrar receta" data-cerrar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        <div class="modal-img"><img src="" alt=""></div>
+        <div class="modal-contenido">
+            <div class="modal-tags"></div>
+            <h3 id="modal-titulo"></h3>
+            <p class="modal-desc"></p>
+            <dl class="modal-datos"></dl>
+            <h4>Ingredientes</h4>
+            <ul class="modal-ing"></ul>
+            <h4>Preparación</h4>
+            <ol class="modal-pasos"></ol>
+        </div>
+    </div>
+</div>
+
+<footer class="pie">
+    <div class="pie-contenedor">
+        <div class="pie-marca">
+            <a class="nav-logo" href="index.html"><svg class="logo-marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h24a12 12 0 0 1-24 0z" fill="currentColor"/><path d="M11 12c-2-2 2-3 0-6M17 12c-2-2 2-3 0-6M23 12c-2-2 2-3 0-6" stroke="#F0A31A" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Enciclopedia Culinaria</span></a>
+            <p>Un espacio para recopilar, aprender y compartir recetas del Perú, desde la costa hasta la selva.</p>
+            <ul class="redes" aria-label="Redes sociales">
+                <li><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+                <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+                <li><a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
+            </ul>
+        </div>
+        <nav class="pie-col" aria-label="Explora el sitio">
+            <h2>Explora</h2>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#recetas">Buscar recetas</a></li>
+                <li><a href="index.html#regiones">Regiones del Perú</a></li>
+                <li><a href="crear-receta.html">Crear receta</a></li>
+                <li><a href="quienes-somos.html">¿Quiénes somos?</a></li>
+            </ul>
+        </nav>
+        <nav class="pie-col" aria-label="Recetas por tipo y región">
+            <h2>Recetas por tipo</h2>
+            <ul>
+                <li><a href="index.html?categoria=Platillos#recetas">Platillos</a></li>
+                <li><a href="index.html?categoria=Postres#recetas">Postres</a></li>
+                <li><a href="index.html?categoria=Bebidas#recetas">Bebidas</a></li>
+            </ul>
+            <h2>Por región</h2>
+            <ul>
+                <li><a href="index.html?region=Costa#recetas">Costa</a></li>
+                <li><a href="index.html?region=Sierra#recetas">Sierra</a></li>
+                <li><a href="index.html?region=Selva#recetas">Selva</a></li>
+            </ul>
+        </nav>
+        <div class="pie-col">
+            <h2>Contacto</h2>
+            <address>
+                <a href="mailto:hola@enciclopediaculinaria.pe">hola@enciclopediaculinaria.pe</a><br>
+                <a href="tel:+51900000000">+51 900 000 000</a><br>
+                Lima, Perú<br>
+                Atención de lunes a viernes, de 9:00 a 18:00
+            </address>
+            <h2>Recibe una receta cada semana</h2>
+            <form class="suscripcion" novalidate>
+                <label class="sr-only" for="correo-suscripcion">Correo electrónico</label>
+                <input type="email" id="correo-suscripcion" name="correo" placeholder="tu@correo.com" autocomplete="email">
+                <button type="submit" class="btn btn-aji">Suscribirme</button>
+                <p class="suscripcion-msg" role="status"></p>
+            </form>
+        </div>
+    </div>
+    <div class="pie-base">
+        <p>© 2026 Enciclopedia Culinaria. Todos los derechos reservados.</p>
+        <p><span id="pie-total">13</span> recetas en el catálogo y <span id="pie-comunidad">0</span> compartidas por la comunidad.</p>
+    </div>
+</footer>
+
+<button id="btn-top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7M12 7v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Subir</span></button>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/recetas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
