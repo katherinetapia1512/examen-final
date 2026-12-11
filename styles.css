@@ -223,7 +223,7 @@ p + p { margin-top: 12px; }
 body.modal-abierto { overflow: hidden; }
 
 /* ---------- Páginas interiores ---------- */
-.cabecera-pagina { position: relative; padding: 72px 0 64px; color: #fff; background: var(--morado) url("images/slide-3.svg") right center / cover no-repeat; }
+.cabecera-pagina { position: relative; padding: 72px 0 64px; color: #fff; background: var(--morado) url("images/cabecera.jpg") center 42% / cover no-repeat; }
 .cabecera-pagina::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43,18,51,.95) 25%, rgba(43,18,51,.35)); }
 .cabecera-pagina .contenedor { position: relative; }
 .cabecera-pagina h1 { color: #fff; font-size: clamp(36px, 6vw, 62px); font-weight: 800; margin-bottom: 8px; }
